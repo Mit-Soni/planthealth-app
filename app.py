@@ -27,7 +27,7 @@ CLASS_NAMES = [
 ]
 
 # Sets the expected path to the model file included inside the zip bundle.
-MODEL_PATH = "./final_tuned_mobilenetv2.h5"
+MODEL_PATH = "./plant_disease_model.h5"
 
 # Loads the specified deep learning engine file into system cache storage.
 @st.cache_resource
