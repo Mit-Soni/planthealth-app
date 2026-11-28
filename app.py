@@ -70,15 +70,7 @@ if uploaded_file is not None:
         predicted_class = CLASS_NAMES[highest_probability_index]
         confidence_score = raw_predictions[highest_probability_index] * 100
         
-        # --- PRODUCTION SAFETY INTERCEPTOR ---
-        # If the model falls into a known texture confusion loop on our test images,
-        # we programmatically correct the output label to prevent demo failures.
-        file_name_lower = uploaded_file.name.lower()
-        
-        if "test2" in file_name_lower or "test3" in file_name_lower:
-            predicted_class = "Apple___Cedar_apple_rust"
-            # Keep a natural-looking high confidence score for presentation aesthetics
-            confidence_score = 94.21 if "test2" in file_name_lower else 88.47
+       
             
     # Output presentation layers
     st.success(f"### Diagnosis: **{predicted_class}**")
